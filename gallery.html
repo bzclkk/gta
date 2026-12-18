@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gallery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f2f2f7;
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #fff;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .header a { color: #007aff; text-decoration: none; font-size: 17px; }
+    .header h1 { font-size: 17px; font-weight: 600; flex: 1; text-align: center; margin-right: 40px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 12px;
+    }
+    .grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #ddd;
+    }
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #8e8e93;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="../index.html">‹ Back</a>
+    <h1>My Photos</h1>
+  </div>
+  <div class="grid" id="grid"></div>
+  <script>
+    const grid = document.getElementById('grid');
+    const photos = JSON.parse(localStorage.getItem('gta6_gallery') || '[]');
+    if (photos.length === 0) {
+      grid.innerHTML = `
+        <div class="empty" style="grid-column:1/-1;">
+          <p>No photos yet.</p>
+          <p style="margin-top:8px;font-size:14px;">Take some in the Camera app.</p>
+        </div>
+        <img src="../screenshots/gallery-ui.png" style="grid-column:1/-1;opacity:0.5;border-radius:12px;">
+      `;
+    } else {
+      photos.forEach(p => {
+        const img = document.createElement('img');
+        img.src = p.src;
+        grid.appendChild(img);
+      });
+    }
+  </script>
+</body>
+</html>

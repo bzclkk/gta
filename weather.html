@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Weather</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #1e3a5f 0%, #0d1b2a 100%);
+      color: #fff;
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+    .header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header a { color: #7ec8ff; text-decoration: none; font-size: 17px; }
+    .location {
+      flex: 1;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .main {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .temp {
+      font-size: 72px;
+      font-weight: 200;
+      line-height: 1;
+    }
+    .cond {
+      font-size: 20px;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+    .hourly {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(255,255,255,0.1);
+      margin: 0 16px;
+      border-radius: 16px;
+      padding: 16px 8px;
+    }
+    .hour {
+      text-align: center;
+      font-size: 13px;
+    }
+    .hour .t { font-size: 16px; font-weight: 600; margin-top: 6px; }
+    .forecast {
+      margin: 16px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    .forecast-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .forecast-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="../index.html">‹ Back</a>
+    <div class="location" id="loc">📍 Locating...</div>
+  </div>
+
+  <div class="main">
+    <div class="temp" id="temp">--°</div>
+    <div class="cond" id="cond">Loading</div>
+  </div>
+
+  <div class="hourly" id="hourly">
+    <div class="hour"><div>3PM</div><div>☀️</div><div class="t">24°</div></div>
+    <div class="hour"><div>4PM</div><div>☀️</div><div class="t">24°</div></div>
+    <div class="hour"><div>5PM</div><div>🌬</div><div class="t">23°</div></div>
+    <div class="hour"><div>6PM</div><div>☀️</div><div class="t">23°</div></div>
+    <div class="hour"><div>7PM</div><div>☀️</div><div class="t">22°</div></div>
+  </div>
+
+  <div class="forecast">
+    <div class="forecast-row"><span>Today</span><span>☀️ 24°</span></div>
+    <div class="forecast-row"><span>Tomorrow</span><span>☀️ 26°</span></div>
+    <div class="forecast-row"><span>Sunset</span><span>7:30PM</span></div>
+  </div>
+
+  <script>
+    // Try real location + weather via Open-Meteo (free, no key)
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(async pos => {
+        const { latitude, longitude } = pos.coords;
+        try {
+          // Reverse geocode approximate
+          document.getElementById('loc').textContent = '📍 Your Location';
+          const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m&timezone=auto&forecast_days=2`);
+          const data = await res.json();
+          const temp = Math.round(data.current.temperature_2m);
+          document.getElementById('temp').textContent = temp + '°';
+          const code = data.current.weather_code;
+          let cond = 'Clear';
+          if (code >= 51) cond = 'Rain';
+          else if (code >= 1) cond = 'Cloudy';
+          if (data.current.wind_speed_10m > 20) cond = 'Windy';
+          document.getElementById('cond').textContent = cond;
+        } catch(e) {
+          document.getElementById('loc').textContent = '📍 Vice-Dale County';
+          document.getElementById('temp').textContent = '24°';
+          document.getElementById('cond').textContent = 'Windy';
+        }
+      }, () => {
+        document.getElementById('loc').textContent = '📍 Vice-Dale County';
+        document.getElementById('temp').textContent = '24°';
+        document.getElementById('cond').textContent = 'Windy';
+      });
+    } else {
+      document.getElementById('loc').textContent = '📍 Vice-Dale County';
+      document.getElementById('temp').textContent = '24°';
+      document.getElementById('cond').textContent = 'Windy';
+    }
+  </script>
+</body>
+</html>

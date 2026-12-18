@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BuckMe</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f0ff;
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+      color: #1a1a1a;
+    }
+    .splash {
+      position: fixed; inset: 0;
+      background: #7b2ff7;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+    .splash.hide { opacity: 0; visibility: hidden; }
+    .header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+    }
+    .header a { color: #7b2ff7; text-decoration: none; font-size: 24px; }
+    .header h1 { font-size: 18px; font-weight: 600; flex: 1; }
+    .card {
+      margin: 16px;
+      background: #2d2a3e;
+      border-radius: 16px;
+      padding: 20px;
+      color: #fff;
+    }
+    .balance {
+      font-size: 36px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .balance:hover { opacity: 0.9; }
+    .label {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .savings {
+      margin: 16px;
+      background: #efe8ff;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .savings .icon {
+      width: 48px; height: 48px;
+      background: #7b2ff7;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 22px; font-weight: bold;
+    }
+    .savings .amount {
+      font-size: 28px;
+      font-weight: 700;
+      color: #7b2ff7;
+      cursor: pointer;
+    }
+    .progress {
+      height: 6px;
+      background: #d4c8f0;
+      border-radius: 3px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #7b2ff7;
+      width: 60%;
+    }
+    .goal { font-size: 13px; color: #666; }
+    .atm {
+      margin: 16px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <img src="../screenshots/buckme-splash.png" alt="BuckMe" style="max-width:70%;">
+  </div>
+
+  <div class="header">
+    <a href="../index.html">‹</a>
+    <h1>BuckMe</h1>
+  </div>
+
+  <div class="card">
+    <div class="balance" id="checking" contenteditable="true" spellcheck="false">$17,857</div>
+    <div class="label">💳 Checking Account</div>
+  </div>
+
+  <div class="savings">
+    <div class="icon">b</div>
+    <div class="amount" id="savings" contenteditable="true" spellcheck="false">$37,400</div>
+    <div class="progress"><div class="progress-bar"></div></div>
+    <div class="goal">$62,600 to next goal</div>
+    <div class="label" style="background:#7b2ff7;color:#fff;margin-top:12px;">Family Savings</div>
+  </div>
+
+  <a class="atm" href="#">
+    <span>📍 Find ATM</span>
+    <span>→</span>
+  </a>
+
+  <script>
+    setTimeout(() => document.getElementById('splash').classList.add('hide'), 1600);
+
+    // Persist amounts
+    const checking = document.getElementById('checking');
+    const savings = document.getElementById('savings');
+    if (localStorage.getItem('buckme_checking')) checking.textContent = localStorage.getItem('buckme_checking');
+    if (localStorage.getItem('buckme_savings')) savings.textContent = localStorage.getItem('buckme_savings');
+
+    checking.addEventListener('blur', () => localStorage.setItem('buckme_checking', checking.textContent));
+    savings.addEventListener('blur', () => localStorage.setItem('buckme_savings', savings.textContent));
+  </script>
+</body>
+</html>

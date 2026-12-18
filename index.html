@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="iFruit">
+  <link rel="apple-touch-icon" href="icons/settings.png">
+  <title>iFruit</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%;
+      background: #0a0a0a;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    .phone {
+      max-width: 430px;
+      margin: 0 auto;
+      height: 100%;
+      background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .status-bar {
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 10;
+    }
+    .home-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px 12px;
+      padding: 20px 22px 40px;
+      align-content: start;
+    }
+    .app-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+    }
+    .app-icon img {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .app-icon span {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+      max-width: 70px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock {
+      height: 90px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 28px 28px 0 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 20px 20px;
+    }
+    .home-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      background: #fff;
+      border-radius: 3px;
+      opacity: 0.3;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="status-bar">
+      <span id="clock">9:41</span>
+      <span>⚡ 100%</span>
+    </div>
+    <div class="home-grid">
+      <!-- Row 1 -->
+      <a class="app-icon" href="apps/whatup.html">
+        <img src="icons/whatup.png" alt="WhatUp">
+        <span>WhatUp</span>
+      </a>
+      <a class="app-icon" href="apps/scooter.html">
+        <img src="icons/scooter.png" alt="Scooter Bros">
+        <span>Scooter Bros</span>
+      </a>
+      <a class="app-icon" href="apps/rydeme.html">
+        <img src="icons/rydeme.png" alt="RydeMe">
+        <span>RydeMe</span>
+      </a>
+      <a class="app-icon" href="apps/contacts.html">
+        <img src="icons/contacts.png" alt="Contacts">
+        <span>Contacts</span>
+      </a>
+      <!-- Row 2 -->
+      <a class="app-icon" href="apps/camera.html">
+        <img src="icons/camera.png" alt="Camera">
+        <span>Camera</span>
+      </a>
+      <a class="app-icon" href="apps/buckme.html">
+        <img src="icons/buckme.png" alt="BuckMe">
+        <span>BuckMe</span>
+      </a>
+      <a class="app-icon" href="apps/fitness.html">
+        <img src="icons/fitness.png" alt="Fitness">
+        <span>Fitness</span>
+      </a>
+      <a class="app-icon" href="apps/gallery.html">
+        <img src="icons/gallery.png" alt="Gallery">
+        <span>Gallery</span>
+      </a>
+      <!-- Row 3 -->
+      <a class="app-icon" href="apps/snapmatic.html">
+        <img src="icons/snapmatic.png" alt="Snapmatic">
+        <span>Snapmatic</span>
+      </a>
+      <a class="app-icon" href="apps/whatup.html">
+        <img src="icons/whatup.png" alt="Messages">
+        <span>Messages</span>
+      </a>
+      <a class="app-icon" href="apps/news.html">
+        <img src="icons/news.png" alt="News">
+        <span>News</span>
+      </a>
+      <a class="app-icon" href="apps/weather.html">
+        <img src="icons/weather.png" alt="Weather">
+        <span>Weather</span>
+      </a>
+      <!-- Row 4 -->
+      <a class="app-icon" href="apps/properties.html">
+        <img src="icons/properties.png" alt="Properties">
+        <span>Properties</span>
+      </a>
+      <a class="app-icon" href="apps/waink.html">
+        <img src="icons/waink.png" alt="WAiNK">
+        <span>WAiNK</span>
+      </a>
+      <a class="app-icon" href="apps/settings.html">
+        <img src="icons/settings.png" alt="Settings">
+        <span>Settings</span>
+      </a>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', hour12: false});
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+  </script>
+</body>
+</html>

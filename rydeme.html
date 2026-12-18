@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RydeMe</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0d1117;
+      color: #fff;
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #e91e8c;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header a { color: #fff; text-decoration: none; font-size: 24px; }
+    .header h1 { font-size: 18px; font-weight: 600; }
+    .card {
+      margin: 16px;
+      background: #161b22;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #222;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: #8b949e; font-size: 14px; }
+    .value { font-weight: 600; }
+    .fare { color: #e91e8c; font-size: 22px; font-weight: 700; }
+    .btn {
+      display: block;
+      margin: 20px 16px;
+      background: transparent;
+      border: 2px solid #e91e8c;
+      color: #e91e8c;
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn.primary {
+      background: #e91e8c;
+      color: #fff;
+      border-color: #e91e8c;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="../index.html">‹</a>
+    <h1>Trip Details</h1>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="label">📍 Destination</div>
+        <div class="value" style="margin-top:4px;">Salton</div>
+      </div>
+      <div class="value">1.45 mi</div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">🚗 Premium RydeMe</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="label">Fare</div>
+      <div class="fare">$56</div>
+    </div>
+  </div>
+
+  <a href="#" class="btn primary" onclick="alert('Ryde booked! (demo)'); return false;">Book Ryde ($56)</a>
+  <a href="#" class="btn" onclick="return false;">Choose RydeMe Tier</a>
+  <a href="#" class="btn" onclick="return false;">📖 Change Destination →</a>
+</body>
+</html>

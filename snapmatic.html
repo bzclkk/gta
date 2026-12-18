@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Snapmatic</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #000;
+      color: #fff;
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+    .header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #222;
+    }
+    .header a { color: #fff; text-decoration: none; font-size: 24px; }
+    .header h1 { font-size: 18px; font-weight: 600; flex: 1; }
+    .post {
+      border-bottom: 1px solid #222;
+    }
+    .post img {
+      width: 100%;
+      display: block;
+    }
+    .post-meta {
+      padding: 12px 16px;
+    }
+    .user { font-weight: 600; font-size: 14px; }
+    .caption { margin-top: 6px; font-size: 14px; color: #ccc; }
+    .actions {
+      display: flex;
+      gap: 20px;
+      padding: 8px 16px 16px;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="../index.html">‹</a>
+    <h1>Snapmatic</h1>
+  </div>
+
+  <div class="post">
+    <img src="../screenshots/snapmatic-feed.png" alt="Post">
+    <div class="post-meta">
+      <div class="user">@Eraser-dude</div>
+      <div class="caption">this dog was in my backup cam</div>
+    </div>
+    <div class="actions">
+      <span>🏠</span>
+      <span>✏️</span>
+      <span>❤️</span>
+    </div>
+  </div>
+</body>
+</html>

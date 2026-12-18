@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>WhatUp</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #e5ddd5;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4cfc7' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header a { color: #007aff; text-decoration: none; font-size: 17px; }
+    .header h1 { font-size: 17px; font-weight: 600; }
+    .header .avatar { width: 32px; height: 32px; border-radius: 50%; background: #ccc; }
+    .pinned {
+      background: #fff;
+      margin: 12px;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .pinned img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .pinned .info { flex: 1; }
+    .pinned .name { font-weight: 600; font-size: 16px; }
+    .pinned .msg { color: #666; font-size: 14px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .section-title {
+      padding: 8px 16px;
+      font-size: 13px;
+      color: #666;
+      font-weight: 500;
+    }
+    .contact {
+      background: #fff;
+      margin: 0 12px 8px;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .contact img { width: 48px; height: 48px; border-radius: 50%; background: #ddd; object-fit: cover; }
+    .contact .info { flex: 1; min-width: 0; }
+    .contact .top { display: flex; justify-content: space-between; }
+    .contact .name { font-weight: 600; }
+    .contact .time { font-size: 13px; color: #999; }
+    .contact .msg { color: #666; font-size: 14px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="../index.html">‹ Back</a>
+    <h1>WhatUp</h1>
+    <div class="avatar"></div>
+  </div>
+
+  <div class="pinned">
+    <div style="width:48px;height:48px;border-radius:50%;background:#f0c0a0;display:flex;align-items:center;justify-content:center;font-size:24px;">👩</div>
+    <div class="info">
+      <div class="name">Lucia</div>
+      <div class="msg">Where you at? Come back early when you...</div>
+    </div>
+  </div>
+
+  <div class="section-title">WhatUp Contacts (14)</div>
+
+  <div class="contact">
+    <div style="width:48px;height:48px;border-radius:50%;background:#8b5a2b;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;">K</div>
+    <div class="info">
+      <div class="top"><span class="name">Kenton</span><span class="time">14:17</span></div>
+      <div class="msg">Got any doubloons? Prices are good right...</div>
+    </div>
+  </div>
+  <div class="contact">
+    <div style="width:48px;height:48px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;">C</div>
+    <div class="info">
+      <div class="top"><span class="name">Cal</span><span class="time">Yesterday</span></div>
+      <div class="msg">Yo bro what you up to? Still hitting the Ru...</div>
+    </div>
+  </div>
+  <div class="contact">
+    <div style="width:48px;height:48px;border-radius:50%;background:#4a6;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;">B</div>
+    <div class="info">
+      <div class="top"><span class="name">Brian</span><span class="time">Yesterday</span></div>
+      <div class="msg">Jason, got a shipment that needs moving...</div>
+    </div>
+  </div>
+  <div class="contact">
+    <div style="width:48px;height:48px;border-radius:50%;background:#06c;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;">Y</div>
+    <div class="info">
+      <div class="top"><span class="name">Yago</span><span class="time">Mon</span></div>
+      <div class="msg">Yo bro, scored anything cool lately? Gotta...</div>
+    </div>
+  </div>
+  <div class="contact">
+    <div style="width:48px;height:48px;border-radius:50%;background:#c60;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;">D</div>
+    <div class="info">
+      <div class="top"><span class="name">Donnie</span><span class="time">Sun</span></div>
+      <div class="msg">Come on, Rusty Anchor, where else? Let's...</div>
+    </div>
+  </div>
+</body>
+</html>
